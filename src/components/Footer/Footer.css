@@ -1,0 +1,9 @@
+footer {
+    display: flex;
+    background-color: black;
+    color: white;
+}
+
+footer p {
+    margin-left: 1.5rem;
+}
