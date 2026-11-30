@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './Workout.css';
 
-const Workout = () => {
+const Workout = ({setWorkoutSchedule, workoutSchedule}) => {
 
     const [workoutInput, setWorkoutInput] = useState({
         exercise: '',
@@ -16,11 +16,11 @@ const Workout = () => {
             ...prevData,
             [name]: value
         }));
-    }
+    };
 
     const handleAddWorkout = () => {
-        console.log(workoutInput);
-    }
+      setWorkoutSchedule([...workoutSchedule, workoutInput]);
+    };
 
     return (
         <div className='workoutCard'>

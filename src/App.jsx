@@ -6,16 +6,16 @@ import Workout from './components/Workout/Workout';
 
 function App() {
 
-  const [workoutSchedule, setWorkoutSchedule] = useState(localStorage.getItem('workoutSchedule') || []);
+  const [workoutSchedule, setWorkoutSchedule] = useState(JSON.parse(localStorage.getItem('workoutSchedule')) || []);
 
   useEffect(() => {
-    localStorage.setItem('workSchedule', JSON.stringify(workoutSchedule));
+    localStorage.setItem('workoutSchedule', JSON.stringify(workoutSchedule));
   },[workoutSchedule]); //workoutSchedule kept in local storage update when workoutSchedule changes
 
   return (
     <>
       <Header />
-      <Workout />
+      <Workout setWorkoutSchedule={setWorkoutSchedule} workoutSchedule={workoutSchedule} />
       <Footer />
     </>
   )
