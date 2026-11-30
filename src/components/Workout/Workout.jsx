@@ -1,0 +1,40 @@
+import React, { useState } from 'react';
+import './Workout.css';
+
+const Workout = () => {
+
+    const [workoutInput, setWorkoutInput] = useState({
+        exercise: '',
+        reps: '',
+        sets: ''
+    });
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+
+        setWorkoutInput((prevData) => ({
+            ...prevData,
+            [name]: value
+        }));
+    }
+
+    const handleAddWorkout = () => {
+        console.log(workoutInput);
+    }
+
+    return (
+        <div className='workoutCard'>
+            <h1>Day</h1>
+            <div className='addWorkout'>
+                <input type="text" name='exercise' placeholder='Exercise' value={workoutInput.exercise} onChange={handleChange} />
+                <input type="number" name='reps' placeholder='Reps' value={workoutInput.reps} onChange={handleChange}/>
+                <h2>x</h2>
+                <input type="number" name='sets' placeholder='Sets (Kg)' value={workoutInput.sets} onChange={handleChange}/>
+                <button onClick={handleAddWorkout}>Add Workout</button>
+            </div>
+
+        </div>
+    )
+}
+
+export default Workout;
