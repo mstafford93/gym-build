@@ -3,6 +3,7 @@ import './App.css';
 import Header from './components/Header/Header';
 import Footer from './components/Footer/Footer';
 import Workout from './components/Workout/Workout';
+import WorkoutInput from './components/WorkoutInput/WorkoutInput';
 
 function App() {
 
@@ -15,7 +16,8 @@ function App() {
   return (
     <>
       <Header />
-      <Workout setWorkoutSchedule={setWorkoutSchedule} workoutSchedule={workoutSchedule} />
+      <WorkoutInput workoutSchedule={workoutSchedule} setWorkoutSchedule={setWorkoutSchedule} />
+      <Workout workoutSchedule={workoutSchedule} />
       <Footer />
     </>
   )
