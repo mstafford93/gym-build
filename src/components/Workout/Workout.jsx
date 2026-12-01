@@ -6,11 +6,17 @@ const Workout = ({setWorkoutSchedule, workoutSchedule}) => {
     const [workoutInput, setWorkoutInput] = useState({
         exercise: '',
         reps: '',
-        sets: ''
+        sets: '',
+        date: new Date().toISOString().split('T')[0] // Set default date to today
     });
 
     const handleChange = (e) => {
         const { name, value } = e.target;
+
+        if (name === 'date' && value < new Date().toISOString().split('T')[0]) {
+            alert('Please select a valid date.');
+            return;
+        }
 
         setWorkoutInput((prevData) => ({
             ...prevData,
@@ -24,7 +30,7 @@ const Workout = ({setWorkoutSchedule, workoutSchedule}) => {
 
     return (
         <div className='workoutCard'>
-            <h1>Day</h1>
+            <input type="date" placeholder='Date' name='date' value={workoutInput.date} onChange={handleChange} />
             <div className='addWorkout'>
                 <input type="text" name='exercise' placeholder='Exercise' value={workoutInput.exercise} onChange={handleChange} />
                 <input type="number" name='reps' placeholder='Reps' value={workoutInput.reps} onChange={handleChange}/>
