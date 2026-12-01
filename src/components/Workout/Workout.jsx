@@ -31,6 +31,11 @@ const Workout = ({setWorkoutSchedule, workoutSchedule}) => {
     };
 
     const handleAddWorkout = () => {
+        if (!workoutInput.exercise || !workoutInput.reps || !workoutInput.sets) {
+            alert('Please fill in all fields.');
+            return;
+        }
+        
       setWorkoutSchedule([...workoutSchedule, workoutInput]);
     };
 
