@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import './Workout.css';
 
-const Workout = ({workoutSchedule}) => {
+const Workout = ({filteredWorkouts}) => {
 
     
 
     return (
         <div className='workoutCard'>
-            <h1>Workout Day</h1>
+            <h1>Workout: {filteredWorkouts[0]?.date || 'No Workouts Scheduled'}</h1>
             <table>
                 <thead>
                     <tr>
@@ -18,7 +18,7 @@ const Workout = ({workoutSchedule}) => {
                     </tr>
                 </thead>
                 <tbody>
-                    {workoutSchedule.map((workout, index) => (
+                    {filteredWorkouts.map((workout, index) => (
                         <tr key={index}>
                             <td>{workout.exercise}</td>
                             <td>{workout.reps}</td>
