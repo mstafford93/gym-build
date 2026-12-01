@@ -32,7 +32,28 @@ const Workout = ({setWorkoutSchedule, workoutSchedule}) => {
                 <input type="number" name='sets' placeholder='Sets (Kg)' value={workoutInput.sets} onChange={handleChange}/>
                 <button onClick={handleAddWorkout}>Add Workout</button>
             </div>
-
+            <table>
+                <thead>
+                    <tr>
+                        <th>Exercise</th>
+                        <th>Reps</th>
+                        <th>Sets</th>
+                        <th>Edit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {workoutSchedule.map((workout, index) => (
+                        <tr key={index}>
+                            <td>{workout.exercise}</td>
+                            <td>{workout.reps}</td>
+                            <td>{workout.sets}</td>
+                            <td>
+                                <button>Edit</button>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
         </div>
     )
 }
