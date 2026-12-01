@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React, { useState } from 'react';
+import './WorkoutInput.css';
 
 const WorkoutInput = ({ workoutSchedule, setWorkoutSchedule }) => {
     const [workoutInput, setWorkoutInput] = useState({
@@ -39,8 +40,9 @@ const WorkoutInput = ({ workoutSchedule, setWorkoutSchedule }) => {
 
   return (
     <div className='workoutInput'>
-      <input type="date" placeholder='Date' name='date' value={workoutInput.date} onChange={handleChange} />
+        <h1>Add Workout</h1>
             <div className='addWorkout'>
+                <input type="date" placeholder='Date' name='date' value={workoutInput.date} onChange={handleChange} />
                 <input type="text" name='exercise' placeholder='Exercise' value={workoutInput.exercise} onChange={handleChange} />
                 <input type="number" name='reps' placeholder='Reps' value={workoutInput.reps} onChange={handleChange}/>
                 <h2>x</h2>

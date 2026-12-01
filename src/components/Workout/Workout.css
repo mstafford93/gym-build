@@ -3,9 +3,3 @@
     padding: 2rem;
 }
 
-.addWorkout {
-    display: grid;
-    grid-template-columns: 4fr 2fr 0.3fr 2fr 2fr;
-    gap: 1rem;
-    text-align: center;
-}
