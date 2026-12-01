@@ -16,7 +16,13 @@ const Workout = ({setWorkoutSchedule, workoutSchedule}) => {
         if (name === 'date' && value < new Date().toISOString().split('T')[0]) {
             alert('Please select a valid date.');
             return;
+        };
+
+        if ((name === 'reps' || name === 'sets') && value <= 0) {
+            alert('Please enter a valid number.');
+            return;
         }
+
 
         setWorkoutInput((prevData) => ({
             ...prevData,
