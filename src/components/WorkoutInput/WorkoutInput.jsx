@@ -36,6 +36,12 @@ const WorkoutInput = ({ workoutSchedule, setWorkoutSchedule }) => {
             }
             
           setWorkoutSchedule([...workoutSchedule, workoutInput]);
+            setWorkoutInput({
+                exercise: '',
+                reps: '',
+                sets: '',
+                date: new Date().toISOString().split('T')[0]
+            });
         };
 
   return (

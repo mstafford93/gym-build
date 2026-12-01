@@ -21,11 +21,7 @@ function App() {
 
   return (
     <>
-      <Header />
-      <div className='dateFilter'>
-        <label htmlFor='filterDate'>Filter by Date:</label>
-        <input type="date" id='filterDate' onChange={(e) => handleFilterByDate(e.target.value)} />
-      </div>
+      <Header handleFilterByDate={handleFilterByDate} />
       <WorkoutInput workoutSchedule={workoutSchedule} setWorkoutSchedule={setWorkoutSchedule} />
       <Workout filteredWorkouts={filteredWorkouts} />
       <Footer />
