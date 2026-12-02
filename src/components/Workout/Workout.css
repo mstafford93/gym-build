@@ -59,3 +59,8 @@
     cursor: pointer;
     transition: background-color 0.3s, color 0.3s;
 }
+
+.workoutCard button:hover {
+    background-color: #30ff29;
+    color: #1a1a1a;
+}
