@@ -6,6 +6,7 @@ const WorkoutInput = ({ workoutSchedule, setWorkoutSchedule }) => {
             exercise: '',
             reps: '',
             sets: '',
+            weight: '',
             date: new Date().toISOString().split('T')[0], // Set default date to today
             uniqueId: Date.now() // Generate a unique ID based on the current timestamp
         });
@@ -40,6 +41,7 @@ const WorkoutInput = ({ workoutSchedule, setWorkoutSchedule }) => {
                 exercise: '',
                 reps: '',
                 sets: '',
+                weight: '',
                 date: new Date().toISOString().split('T')[0],
                 uniqueId: Date.now() // Generate a new unique ID for the next workout
             });
@@ -51,9 +53,10 @@ const WorkoutInput = ({ workoutSchedule, setWorkoutSchedule }) => {
             <div className='addWorkout'>
                 <input type="date" placeholder='Date' name='date' value={workoutInput.date} onChange={handleChange} />
                 <input type="text" name='exercise' placeholder='Exercise' value={workoutInput.exercise} onChange={handleChange} />
+                <input type="number" name='weight' placeholder='Weight (Kg)' value={workoutInput.weight} onChange={handleChange}/>
                 <input type="number" name='reps' placeholder='Reps' value={workoutInput.reps} onChange={handleChange}/>
                 <h2>x</h2>
-                <input type="number" name='sets' placeholder='Sets (Kg)' value={workoutInput.sets} onChange={handleChange}/>
+                <input type="number" name='sets' placeholder='Sets' value={workoutInput.sets} onChange={handleChange}/>
                 <button onClick={handleAddWorkout}>Add Workout</button>
             </div>
     </div>

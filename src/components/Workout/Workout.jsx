@@ -22,6 +22,7 @@ const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOn
                 <thead>
                     <tr>
                         <th>Exercise</th>
+                        <th>Weight (Kg)</th>
                         <th>Reps</th>
                         <th>Sets</th>
                         <th>Delete</th>
@@ -31,6 +32,7 @@ const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOn
                     {filteredWorkouts.map((workout, index) => (
                         <tr key={index}>
                             <td><input type="text" readOnly={readOnly} value={workout.exercise} onChange={(e) => { setWorkoutSchedule(prev => prev.map(w => w.uniqueId === workout.uniqueId ? { ...w, exercise: e.target.value } : w)); }} /></td>
+                            <td><input type="number" readOnly={readOnly} value={workout.weight} onChange={(e) => { setWorkoutSchedule(prev => prev.map(w => w.uniqueId === workout.uniqueId ? { ...w, weight: parseInt(e.target.value) || 0 } : w)); }} /></td>
                             <td><input type="number" readOnly={readOnly} value={workout.reps} onChange={(e) => { setWorkoutSchedule(prev => prev.map(w => w.uniqueId === workout.uniqueId ? { ...w, reps: parseInt(e.target.value) || 0 } : w)); }} /></td>
                             <td><input type="number" readOnly={readOnly} value={workout.sets} onChange={(e) => { setWorkoutSchedule(prev => prev.map(w => w.uniqueId === workout.uniqueId ? { ...w, sets: parseInt(e.target.value) || 0 } : w)); }} /></td>
                             <td>
