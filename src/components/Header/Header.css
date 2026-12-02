@@ -9,3 +9,19 @@ nav {
 nav h1 {
     margin-left: 1rem;
 }
+
+nav input {
+    padding: 0.5rem;
+    border-radius: 5px;
+    border: 1px solid #30ff29;
+    background-color: #1a1a1a;
+    color: #30ff29;
+    margin-right: 1rem;
+    margin-left: 1rem;
+}
+
+nav input:focus {
+    outline: none;
+    border-color: #30ff29;
+    box-shadow: 2px 2px 5px rgba(48, 255, 41, 0.5);
+}
