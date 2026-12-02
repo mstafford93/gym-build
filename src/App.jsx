@@ -24,7 +24,7 @@ function App() {
   return (
     <>
       <Header handleFilterByDate={handleFilterByDate} />
-      <button onClick = {() => setHideWorkoutInput(!hideWorkoutInput)}>
+      <button className="hideBtn" onClick = {() => setHideWorkoutInput(!hideWorkoutInput)}>
         {hideWorkoutInput ? 'Hide Input' : 'Add Workout'}
       </button>
       {hideWorkoutInput && <WorkoutInput workoutSchedule={workoutSchedule} setWorkoutSchedule={setWorkoutSchedule} />}
