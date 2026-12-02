@@ -6,23 +6,13 @@ const WorkoutInput = ({ workoutSchedule, setWorkoutSchedule }) => {
             exercise: '',
             reps: '',
             sets: '',
-            date: new Date().toISOString().split('T')[0] // Set default date to today
+            date: new Date().toISOString().split('T')[0], // Set default date to today
+            uniqueId: Date.now() // Generate a unique ID based on the current timestamp
         });
     
         const handleChange = (e) => {
             const { name, value } = e.target;
-    
-            if (name === 'date' && value < new Date().toISOString().split('T')[0]) {
-                alert('Please select a valid date.');
-                return;
-            };
-    
-            if ((name === 'reps' || name === 'sets') && value <= 0) {
-                alert('Please enter a valid number.');
-                return;
-            }
-    
-    
+        
             setWorkoutInput((prevData) => ({
                 ...prevData,
                 [name]: value
@@ -34,13 +24,24 @@ const WorkoutInput = ({ workoutSchedule, setWorkoutSchedule }) => {
                 alert('Please fill in all fields.');
                 return;
             }
+
+            if (workoutInput.reps <= 0 || workoutInput.sets <= 0) {
+                alert('Reps and Sets must be greater than 0.');
+                return;
+            }
+
+            if (workoutInput.date < new Date().toISOString().split('T')[0]) {
+                alert('Please select a valid date.');
+                return;
+            }
             
           setWorkoutSchedule([...workoutSchedule, workoutInput]);
             setWorkoutInput({
                 exercise: '',
                 reps: '',
                 sets: '',
-                date: new Date().toISOString().split('T')[0]
+                date: new Date().toISOString().split('T')[0],
+                uniqueId: Date.now() // Generate a new unique ID for the next workout
             });
         };
 

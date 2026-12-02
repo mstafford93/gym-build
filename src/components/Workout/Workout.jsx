@@ -3,6 +3,7 @@ import './Workout.css';
 
 const Workout = ({filteredWorkouts}) => {
 
+
     
 
     return (
@@ -15,6 +16,7 @@ const Workout = ({filteredWorkouts}) => {
                         <th>Reps</th>
                         <th>Sets</th>
                         <th>Edit</th>
+                        <th>Delete</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -25,6 +27,9 @@ const Workout = ({filteredWorkouts}) => {
                             <td>{workout.sets}</td>
                             <td>
                                 <button>Edit</button>
+                            </td>
+                            <td>
+                                <button onClick={() => handleDelete(index)}>Delete</button>
                             </td>
                         </tr>
                     ))}
