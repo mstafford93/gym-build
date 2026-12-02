@@ -9,6 +9,7 @@ function App() {
 
   const [workoutSchedule, setWorkoutSchedule] = useState(JSON.parse(localStorage.getItem('workoutSchedule')) || []);
   const [filteredWorkouts, setFilteredWorkouts] = useState(workoutSchedule);
+  const [hideWorkoutInput, setHideWorkoutInput] = useState(false);
 
   useEffect(() => {
     localStorage.setItem('workoutSchedule', JSON.stringify(workoutSchedule));
@@ -23,7 +24,10 @@ function App() {
   return (
     <>
       <Header handleFilterByDate={handleFilterByDate} />
-      <WorkoutInput workoutSchedule={workoutSchedule} setWorkoutSchedule={setWorkoutSchedule} />
+      <button onClick = {() => setHideWorkoutInput(!hideWorkoutInput)}>
+        {hideWorkoutInput ? 'Hide Input' : 'Add Workout'}
+      </button>
+      {hideWorkoutInput && <WorkoutInput workoutSchedule={workoutSchedule} setWorkoutSchedule={setWorkoutSchedule} />}
       <Workout filteredWorkouts={filteredWorkouts} workoutSchedule={workoutSchedule} setWorkoutSchedule={setWorkoutSchedule} />
       <Footer />
     </>
