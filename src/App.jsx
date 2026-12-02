@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import './App.css';
 import Header from './components/Header/Header';
 import Footer from './components/Footer/Footer';
@@ -12,12 +12,13 @@ function App() {
 
   useEffect(() => {
     localStorage.setItem('workoutSchedule', JSON.stringify(workoutSchedule));
+    handleFilterByDate(new Date().toISOString().split('T')[0]); // Filter workouts for the current date on initial load
   },[workoutSchedule]); //workoutSchedule kept in local storage update when workoutSchedule changes
 
- const handleFilterByDate = (date) => {
-    const filteredWorkouts = workoutSchedule.filter(workout => workout.date === date);
-    setFilteredWorkouts(filteredWorkouts);
-  };
+ const handleFilterByDate = useCallback((date) => {
+    const filterWorkouts = workoutSchedule.filter(workout => workout.date === date);
+    setFilteredWorkouts(filterWorkouts);
+  }, [workoutSchedule]); //re-run the function when workoutSchedule changes
 
   return (
     <>
