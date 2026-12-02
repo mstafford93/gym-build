@@ -10,6 +10,7 @@ function App() {
   const [workoutSchedule, setWorkoutSchedule] = useState(JSON.parse(localStorage.getItem('workoutSchedule')) || []);
   const [filteredWorkouts, setFilteredWorkouts] = useState(workoutSchedule);
   const [hideWorkoutInput, setHideWorkoutInput] = useState(false);
+  const [readOnly, setReadOnly] = useState(true);
 
   useEffect(() => {
     localStorage.setItem('workoutSchedule', JSON.stringify(workoutSchedule));
@@ -21,14 +22,21 @@ function App() {
     setFilteredWorkouts(filterWorkouts);
   }, [workoutSchedule]); //re-run the function when workoutSchedule changes
 
+  const handleReadOnly = () => {
+        setReadOnly(prev => !prev);
+    }
+
   return (
     <>
       <Header handleFilterByDate={handleFilterByDate} />
       <button className="hideBtn" onClick = {() => setHideWorkoutInput(!hideWorkoutInput)}>
         {hideWorkoutInput ? 'Hide Input' : 'Add Workout'}
       </button>
+      <button className="editBtn" onClick = {() => handleReadOnly()}>
+        {readOnly ? 'Edit Workout' : 'Save Workout'}
+      </button>
       {hideWorkoutInput && <WorkoutInput workoutSchedule={workoutSchedule} setWorkoutSchedule={setWorkoutSchedule} />}
-      <Workout filteredWorkouts={filteredWorkouts} workoutSchedule={workoutSchedule} setWorkoutSchedule={setWorkoutSchedule} />
+      <Workout filteredWorkouts={filteredWorkouts} workoutSchedule={workoutSchedule} setWorkoutSchedule={setWorkoutSchedule} readOnly={readOnly} />
       <Footer />
     </>
   )
