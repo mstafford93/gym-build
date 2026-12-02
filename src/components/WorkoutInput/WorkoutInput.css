@@ -1,7 +1,43 @@
 .workoutInput {
     padding: 2rem;
+    line-height: 1.5;
 }
 
 .addWorkout {
     display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    text-align: center;
+}
+
+.addWorkout h2 {
+    margin-left: -0.5rem;
+    margin-right: 0.5rem;
+    color: #30ff29;
+}
+
+.addWorkout input {
+    margin-right: 1rem;
+    padding: 1rem;
+    border-radius: 5px;
+    border: 1px solid #30ff29;
+    background-color: #1a1a1a;
+    color: #30ff29;
+}
+
+.addWorkout input:focus {
+    outline: none;
+    border-color: #30ff29;
+    box-shadow: 2px 2px 5px rgba(48, 255, 41, 0.5);
+}
+
+.addWorkout button {
+    padding: 1rem 2rem;
+    border-radius: 5px;
+    border: 1px solid #30ff29;
+    background-color: #30ff29;
+    color: #1a1a1a;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
 }

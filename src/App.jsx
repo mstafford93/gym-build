@@ -12,7 +12,7 @@ function App() {
 
   useEffect(() => {
     localStorage.setItem('workoutSchedule', JSON.stringify(workoutSchedule));
-    handleFilterByDate(new Date().toISOString().split('T')[0]); // Filter workouts for the current date on initial load
+    handleFilterByDate(new Date().toISOString().split('T')[0]); // Filter workouts for the current date on initial load and refresh
   },[workoutSchedule]); //workoutSchedule kept in local storage update when workoutSchedule changes
 
  const handleFilterByDate = useCallback((date) => {

@@ -1,5 +1,26 @@
 .workoutCard {
-    border: 1px solid blue;
+    border: 1px solid green;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(48, 255, 41, 0.5);
     padding: 2rem;
+    background-color: #0a0a0a;
+    color: whitesmoke;
 }
 
+.workoutCard table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.workoutCard th, .workoutCard td {
+    border: 1px solid green;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(48, 255, 41, 0.3);
+    padding: 0.5rem;
+}
+
+.workoutCard th {
+    background-color: #1a1a1a;
+    color: #30ff29;
+}
