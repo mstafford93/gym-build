@@ -24,7 +24,7 @@ function App() {
     <>
       <Header handleFilterByDate={handleFilterByDate} />
       <WorkoutInput workoutSchedule={workoutSchedule} setWorkoutSchedule={setWorkoutSchedule} />
-      <Workout filteredWorkouts={filteredWorkouts} />
+      <Workout filteredWorkouts={filteredWorkouts} workoutSchedule={workoutSchedule} setWorkoutSchedule={setWorkoutSchedule} />
       <Footer />
     </>
   )

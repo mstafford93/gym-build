@@ -1,11 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './Workout.css';
 
-const Workout = ({filteredWorkouts}) => {
+const Workout = ({filteredWorkouts, workoutSchedule, setWorkoutSchedule}) => {
 
+    const handleDelete = (uniqueId) => {
+        const newWorkoutSchedule = workoutSchedule.filter(workout => workout.uniqueId !== uniqueId);
+        setWorkoutSchedule(newWorkoutSchedule);
+    }
 
     
-
     return (
         <div className='workoutCard'>
             <h1>Workout: {filteredWorkouts[0]?.date || 'No Workouts Scheduled'}</h1>
@@ -29,7 +32,7 @@ const Workout = ({filteredWorkouts}) => {
                                 <button>Edit</button>
                             </td>
                             <td>
-                                <button onClick={() => handleDelete(index)}>Delete</button>
+                                <button onClick={() => handleDelete(workout.uniqueId)}>Delete</button>
                             </td>
                         </tr>
                     ))}
