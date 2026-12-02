@@ -9,6 +9,12 @@
     max-width: 950px;
 }
 
+.workoutCard h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #30ff29;
+}
+
 .workoutCard table {
     width: 100%;
     border-collapse: collapse;
@@ -27,9 +33,29 @@
     color: #30ff29;
 }
 
+.workoutCard input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 5px;
+    border: 1px solid #30ff29;
+    background-color: #1a1a1a;
+    color: #30ff29;
+}
+
 .workoutCard input:read-only {
     background-color: #1a1a1a;
     color: #30ff29;
     border: none;
     text-align: center;
+}
+
+.workoutCard button {
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    border: 1px solid #30ff29;
+    background-color: #1a1a1a;
+    color: #30ff29;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
 }

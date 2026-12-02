@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
 import './Workout.css';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faTrashCan } from '@fortawesome/free-solid-svg-icons';
 
 const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOnly }) => {
 
@@ -33,7 +34,7 @@ const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOn
                             <td><input type="number" readOnly={readOnly} value={workout.reps} onChange={(e) => { setWorkoutSchedule(prev => prev.map(w => w.uniqueId === workout.uniqueId ? { ...w, reps: parseInt(e.target.value) || 0 } : w)); }} /></td>
                             <td><input type="number" readOnly={readOnly} value={workout.sets} onChange={(e) => { setWorkoutSchedule(prev => prev.map(w => w.uniqueId === workout.uniqueId ? { ...w, sets: parseInt(e.target.value) || 0 } : w)); }} /></td>
                             <td>
-                                <button onClick={() => handleDelete(workout.uniqueId)}>Delete</button>
+                                <button onClick={() => handleDelete(workout.uniqueId)}><FontAwesomeIcon icon={faTrashCan} /></button>
                             </td>
                         </tr>
                     ))}
