@@ -64,3 +64,19 @@
     background-color: #30ff29;
     color: #1a1a1a;
 }
+
+.workoutCard dialog {
+    border: 1px solid #30ff29;
+    background-color: #1a1a1a;
+    color: #30ff29;
+    justify-self: center;
+    align-self: center;
+    padding: 2rem;
+    justify-items: center;
+    text-align: center;
+}
+
+.workoutCard dialog input {
+    width: 80%;
+    margin: 1rem 0;
+}

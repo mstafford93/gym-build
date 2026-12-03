@@ -15,9 +15,24 @@ const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOn
             { day: "2-digit", month: "long", year: "numeric" }
         );
     }
+
+    function copyWorkout() {
+        //const copiedWorkout = filteredWorkouts.map(workout => ({ ...workout, uniqueId: Date.now() + Math.random() }));
+        //copiedWorkout.date = window.prompt("Enter a new date for the copied workout (YYYY-MM-DD):", filteredWorkouts[0]?.date);
+        const test = window.prompt("Enter a new date for the copied workout (DD/MM/YYYY):");
+        console.log(test);
+
+    }
     return (
         <div className='workoutCard'>
             <h1>Workout: {GbDate(filteredWorkouts[0]?.date) || 'No Workouts Scheduled'}</h1>
+            <button command="show-modal" commandfor="pickDate">Copy Workout</button>
+
+            <dialog id="pickDate">
+                <p>Copy workout to:</p>
+                <input type="date" id="newDate" />
+                <button commandfor="pickDate" command="close">Close</button>
+            </dialog>
             <table>
                 <thead>
                     <tr>
