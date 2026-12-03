@@ -35,20 +35,29 @@ const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOn
         //adds the copied workouts to the workout schedule
         setWorkoutSchedule(prev => [...prev, ...workoutsToCopy]);
 
-        //disables the button after copy
+        //disables the copy button to prevent multiple copies of the same workout being made
         document.getElementById('copyButton').disabled = true;
         document.getElementById('copyButton').innerText = 'Copied!';
     }
+
+    function undoDisableCopyButton() {
+        //re-enables the copy button when the dialog is closed
+        document.getElementById('copyButton').disabled = false;
+        document.getElementById('copyButton').innerText = 'Copy';
+    }
+
     return (
         <div className='workoutCard'>
-            <h1>{filteredWorkouts[0]?.date ? `Workout: ${GbDate(filteredWorkouts[0].date)}` : `No Workouts for: ${GbDate(document.getElementById('filterDate')?.value) || new Date().toLocaleDateString("en-GB")}`}</h1>
-            <button command="show-modal" commandfor="pickDate">Copy Workout</button>
+            <div className='workoutHeader'>
+                <h1>{filteredWorkouts[0]?.date ? `Workout: ${GbDate(filteredWorkouts[0].date)}` : `No Workouts for: ${GbDate(document.getElementById('filterDate')?.value) || new Date().toLocaleDateString("en-GB")}`}</h1>
+                <button command="show-modal" commandfor="pickDate">Copy Workout</button>
+            </div>
 
             <dialog id="pickDate">
                 <p>Copy workout to:</p>
                 <input type="date" id="newDate" />
                 <button onClick={copyWorkout} id="copyButton">Copy</button>
-                <button commandfor="pickDate" command="close">Close</button>
+                <button commandfor="pickDate" command="close" onClick={undoDisableCopyButton}>Close</button>
             </dialog>
             <table>
                 <thead>

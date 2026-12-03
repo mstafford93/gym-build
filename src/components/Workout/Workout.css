@@ -9,6 +9,13 @@
     max-width: 950px;
 }
 
+.workoutCard .workoutHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
 .workoutCard h1 {
     text-align: center;
     margin-bottom: 1.5rem;
@@ -79,4 +86,11 @@
 .workoutCard dialog input {
     width: 80%;
     margin: 1rem 0;
+}
+
+#copyButton:disabled {
+    background-color: #1a1a1a;
+    color: #30ff29;
+    border: 1px solid #30ff29;
+    cursor: not-allowed;
 }
