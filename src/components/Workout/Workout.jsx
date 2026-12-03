@@ -35,7 +35,9 @@ const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOn
         //adds the copied workouts to the workout schedule
         setWorkoutSchedule(prev => [...prev, ...workoutsToCopy]);
 
-        console.log('Workout copied', workoutsToCopy);
+        //disables the button after copy
+        document.getElementById('copyButton').disabled = true;
+        document.getElementById('copyButton').innerText = 'Copied!';
     }
     return (
         <div className='workoutCard'>
@@ -45,7 +47,7 @@ const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOn
             <dialog id="pickDate">
                 <p>Copy workout to:</p>
                 <input type="date" id="newDate" />
-                <button onClick={copyWorkout}>Copy</button>
+                <button onClick={copyWorkout} id="copyButton">Copy</button>
                 <button commandfor="pickDate" command="close">Close</button>
             </dialog>
             <table>
