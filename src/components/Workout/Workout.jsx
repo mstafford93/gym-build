@@ -17,11 +17,25 @@ const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOn
     }
 
     function copyWorkout() {
-        //const copiedWorkout = filteredWorkouts.map(workout => ({ ...workout, uniqueId: Date.now() + Math.random() }));
-        //copiedWorkout.date = window.prompt("Enter a new date for the copied workout (YYYY-MM-DD):", filteredWorkouts[0]?.date);
-        const test = window.prompt("Enter a new date for the copied workout (DD/MM/YYYY):");
-        console.log(test);
+        const newDate = document.getElementById('newDate').value;
 
+        //checks if a date has been selected, if no date is selected, alerts the user to select a date
+        if (!newDate) {
+            alert('Please select a date to copy the workout to.');
+            return;
+        };
+
+        //filters the workouts to copy and changes the date to the new date
+        const workoutsToCopy = filteredWorkouts.map(workout => ({
+            ...workout,
+            date: newDate,
+            uniqueId: workout.uniqueId + Math.random() //creates a new uniqueId for the copied workout
+        }));
+
+        //adds the copied workouts to the workout schedule
+        setWorkoutSchedule(prev => [...prev, ...workoutsToCopy]);
+
+        console.log('Workout copied', workoutsToCopy);
     }
     return (
         <div className='workoutCard'>
@@ -31,6 +45,7 @@ const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOn
             <dialog id="pickDate">
                 <p>Copy workout to:</p>
                 <input type="date" id="newDate" />
+                <button onClick={copyWorkout}>Copy</button>
                 <button commandfor="pickDate" command="close">Close</button>
             </dialog>
             <table>
