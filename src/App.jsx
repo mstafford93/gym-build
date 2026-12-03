@@ -39,7 +39,7 @@ function App() {
         {readOnly ? 'Edit Workout' : 'Save Workout'}
       </button>
       {hideWorkoutInput && <WorkoutInput workoutSchedule={workoutSchedule} setWorkoutSchedule={setWorkoutSchedule} />}
-      <Workout filteredWorkouts={filteredWorkouts} workoutSchedule={workoutSchedule} setWorkoutSchedule={setWorkoutSchedule} readOnly={readOnly} handleFilterByDate={handleFilterByDate} />
+      <Workout filteredWorkouts={filteredWorkouts} workoutSchedule={workoutSchedule} setWorkoutSchedule={setWorkoutSchedule} readOnly={readOnly} />
       <Footer />
     </>
   )

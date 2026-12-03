@@ -2,7 +2,7 @@ import './Workout.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrashCan } from '@fortawesome/free-solid-svg-icons';
 
-const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOnly, handleFilterByDate }) => {
+const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOnly }) => {
 
     const handleDelete = (uniqueId) => {
         const newWorkoutSchedule = workoutSchedule.filter(workout => workout.uniqueId !== uniqueId);
