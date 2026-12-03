@@ -2,7 +2,7 @@ import './Workout.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrashCan } from '@fortawesome/free-solid-svg-icons';
 
-const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOnly }) => {
+const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOnly, handleFilterByDate }) => {
 
     const handleDelete = (uniqueId) => {
         const newWorkoutSchedule = workoutSchedule.filter(workout => workout.uniqueId !== uniqueId);
@@ -41,7 +41,7 @@ const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOn
     }
     return (
         <div className='workoutCard'>
-            <h1>Workout: {GbDate(filteredWorkouts[0]?.date) || 'No Workouts Scheduled'}</h1>
+            <h1>{filteredWorkouts[0]?.date ? `Workout: ${GbDate(filteredWorkouts[0].date)}` : `No Workouts for: ${GbDate(document.getElementById('filterDate')?.value) || new Date().toLocaleDateString("en-GB")}`}</h1>
             <button command="show-modal" commandfor="pickDate">Copy Workout</button>
 
             <dialog id="pickDate">
