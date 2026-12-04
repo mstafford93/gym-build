@@ -2,9 +2,9 @@
 
 ## Preview
 
-<!-- ![Screenshot IVC-Home](insert photo link here) -->
+![Screenshot IVC-Home](https://github.com/mstafford93/gym-build/blob/main/src/assets/images/Screenshot-CopyWorkout.png?raw=true)
 
-> Previous images found in `src > assets > images`
+> Other images found in `src > assets > images`
 
 <br>
 <a href="https://www.gym-build-nine.vercel.app/" target="_blank">Live Link Here</a>
