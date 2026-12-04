@@ -39,6 +39,16 @@ const WorkoutInput = ({ workoutSchedule, setWorkoutSchedule }) => {
             return;
         }
 
+        if (workoutInput.startWeight < 0 || workoutInput.endWeight < 0) {
+            alert('Weights cannot be negative.');
+            return;
+        }
+
+        if (workoutInput.startWeight > workoutInput.endWeight && workoutInput.endWeight > 0) {
+            alert('Start weight cannot be greater than end weight.');
+            return;
+        }
+
         setWorkoutSchedule([...workoutSchedule, workoutInput]);
         setWorkoutInput({
             exercise: '',
@@ -66,6 +76,8 @@ const WorkoutInput = ({ workoutSchedule, setWorkoutSchedule }) => {
         const totalSets = Number(sets);
 
         // Guard against invalid set counts before dividing
+        if (end <= 0) return [start]; // If end weight is 0 or less, return an array with only the start weight
+        if (totalSets <= 0) return [start]; // If total sets is 0 or less, return an array with only the start weight
         if (totalSets === 1) return [start];
         if (totalSets === 2) return [start, end];
         // Math to calculate the weight for each set based on the start and end weights and the number of sets
