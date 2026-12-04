@@ -1,21 +1,27 @@
 .hideBtn {
+    background-color: black;
+    color: #30ff29;
     border: 1px solid #30ff29;
-    background-color: #30ff29;
-    color: black;
-    border: none;
     padding: 1rem 2rem;
     cursor: pointer;
     margin: 1rem;
     border-radius: 5px;
+    transition: all 0.3s;
 }
 
 .editBtn {
+    background-color: black;
+    color: #30ff29;
     border: 1px solid #30ff29;
-    background-color: #30ff29;
-    color: black;
-    border: none;
     padding: 1rem 2rem;
     cursor: pointer;
     margin: 1rem;
     border-radius: 5px;
+    transition: all 0.3s;
+}
+
+.hideBtn:hover, .editBtn:hover {
+    border: 1px solid #30ff29;
+    background-color: #30ff29;
+    color: black;
 }
