@@ -4,6 +4,7 @@ import { faTrashCan } from '@fortawesome/free-solid-svg-icons';
 
 const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOnly }) => {
 
+
     const handleDelete = (uniqueId) => {
         const newWorkoutSchedule = workoutSchedule.filter(workout => workout.uniqueId !== uniqueId);
         setWorkoutSchedule(newWorkoutSchedule);
@@ -73,7 +74,7 @@ const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOn
                     {filteredWorkouts.map((workout, index) => (
                         <tr key={index}>
                             <td><input type="text" readOnly={readOnly} value={workout.exercise} onChange={(e) => { setWorkoutSchedule(prev => prev.map(w => w.uniqueId === workout.uniqueId ? { ...w, exercise: e.target.value } : w)); }} /></td>
-                            <td><input type="number" readOnly={readOnly} value={workout.weight} onChange={(e) => { setWorkoutSchedule(prev => prev.map(w => w.uniqueId === workout.uniqueId ? { ...w, weight: parseInt(e.target.value) || 0 } : w)); }} /></td>
+                            <td><input type="text" readOnly={readOnly} value={workout.setWeights} onChange={(e) => { setWorkoutSchedule(prev => prev.map(w => w.uniqueId === workout.uniqueId ? { ...w, setWeights: e.target.value} : w)); }} /></td>
                             <td><input type="number" readOnly={readOnly} value={workout.reps} onChange={(e) => { setWorkoutSchedule(prev => prev.map(w => w.uniqueId === workout.uniqueId ? { ...w, reps: parseInt(e.target.value) || 0 } : w)); }} /></td>
                             <td><input type="number" readOnly={readOnly} value={workout.sets} onChange={(e) => { setWorkoutSchedule(prev => prev.map(w => w.uniqueId === workout.uniqueId ? { ...w, sets: parseInt(e.target.value) || 0 } : w)); }} /></td>
                             <td>
