@@ -14,11 +14,8 @@ function App() {
  
   useEffect(() => {
     localStorage.setItem('workoutSchedule', JSON.stringify(workoutSchedule));
-  },[workoutSchedule]); //workoutSchedule kept in local storage update when workoutSchedule changes
-
-  useEffect(() => {
     handleFilterByDate(document.getElementById('filterDate')?.value || new Date().toISOString().split('T')[0]); //updates the filteredWorkouts when the workoutSchedule changes
-  }, [workoutSchedule]); //updates component when workoutSchedule changes
+  },[workoutSchedule]); //workoutSchedule kept in local storage update when workoutSchedule changes
 
  const handleFilterByDate = useCallback((date) => {
     const filterWorkouts = workoutSchedule.filter(workout => workout.date === date);
