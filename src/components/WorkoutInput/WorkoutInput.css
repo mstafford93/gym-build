@@ -9,6 +9,10 @@
     justify-content: center;
 }
 
+.addWorkout .number {
+    width: 150px;
+}
+
 .addWorkout h2 {
     margin-left: -0.5rem;
     margin-right: 0.5rem;
@@ -59,5 +63,9 @@
 
     .addWorkout h2 {
         display: none;
+    }
+
+    .addWorkout .number {
+        width: 100%;
     }
 }

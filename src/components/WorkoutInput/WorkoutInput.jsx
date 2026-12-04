@@ -101,11 +101,11 @@ const WorkoutInput = ({ workoutSchedule, setWorkoutSchedule }) => {
             <div className='addWorkout'>
                 <input type="date" placeholder='Date' name='date' value={workoutInput.date} onChange={handleChange} />
                 <input type="text" name='exercise' placeholder='Exercise' value={workoutInput.exercise} onChange={handleChange} />
-                <input type="number" name='startWeight' placeholder='Start Weight (Kg)' value={workoutInput.startWeight} onChange={handleChange} />
-                <input type="number" name='endWeight' placeholder='End Weight (Kg)' value={workoutInput.endWeight} onChange={handleChange} />
-                <input type="number" name='reps' placeholder='Reps' value={workoutInput.reps} onChange={handleChange} />
+                <input type="number" className='number' name='startWeight' placeholder='Start Weight (Kg)' value={workoutInput.startWeight} onChange={handleChange} />
+                <input type="number" className='number' name='endWeight' placeholder='End Weight (Kg)' value={workoutInput.endWeight} onChange={handleChange} />
+                <input type="number" className='number' name='reps' placeholder='Reps' value={workoutInput.reps} onChange={handleChange} />
                 <h2>x</h2>
-                <input type="number" name='sets' placeholder='Sets' value={workoutInput.sets} onChange={handleChange} />
+                <input type="number" className='number' name='sets' placeholder='Sets' value={workoutInput.sets} onChange={handleChange} />
                 <button onClick={handleAddWorkout}>Add Workout</button>
             </div>
         </div>
