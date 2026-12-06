@@ -14,7 +14,7 @@
 A self made project with no given instructions. I wanted to build a GYM planner to get myself motivated to go to the GYM again. 
 I wanted to create a GYM planner that could input new execises, edit current exercises, and copy over older workouts to save myself time writing it all out again.
 <br>
-<strong>Blog post with further detail into my thought process to follow check previous projects here <a href="https://medium.com/@mgstafford/" target="_blank">Medium Blog Post</a></strong>
+<strong>Blog post with further detail into my thought process here <a href="https://medium.com/@mgstafford/gym-planner-react-self-learning-fb1fb8366527" target="_blank">Medium Blog Post</a></strong>
 
 ## Features
 
@@ -25,6 +25,7 @@ I wanted to create a GYM planner that could input new execises, edit current exe
 - Ability to delete workouts, for user error.
 - Abilty to copy user workouts and paste them for a seperate day, with pop up to select and confirm workout.
 - Date update in title component, and if there is a workout plan on that day.
+- <strong>New</strong> - Calculates steady increment of weight dependant and amount of sets
 
   
 ## Technologies
