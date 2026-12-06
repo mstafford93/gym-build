@@ -70,7 +70,7 @@ const WorkoutInput = ({ workoutSchedule, setWorkoutSchedule }) => {
     }, [workoutInput.startWeight, workoutInput.endWeight, workoutInput.sets]);
 
     function handleWeightToSets(startWeight, endWeight, sets) {
-
+        // Convert the input values to numbers
         const start = Number(startWeight);
         const end = Number(endWeight);
         const totalSets = Number(sets);
@@ -80,15 +80,14 @@ const WorkoutInput = ({ workoutSchedule, setWorkoutSchedule }) => {
         if (totalSets <= 0) return [start]; // If total sets is 0 or less, return an array with only the start weight
         if (totalSets === 1) return [start];
         if (totalSets === 2) return [start, end];
+
         // Math to calculate the weight for each set based on the start and end weights and the number of sets
         const weightIncrement = (end - start) / (totalSets - 1);
-        //console.log(`Start: ${start}, End: ${end}, Sets: ${totalSets}, Increment: ${weightIncrement}`);
-        // If there are only 2 sets, return the start and end weights as an array
-        if (totalSets <= 2) {
-            return [start, end];
-        }
+
         // Create an array to hold the weights for each set
         const setWeights = [];
+        
+        // Loop through the number of sets and calculate the weight for each set
         for (let i = 0; i < totalSets; i++) {
             setWeights.push(Math.round(start + (weightIncrement * i))); // Round to nearest whole number
         }
