@@ -45,15 +45,15 @@
     padding: 1rem;
     border-radius: 5px;
     border: 1px solid #30ff29;
-    background-color: #30ff29;
-    color: #1a1a1a;
+    background-color: #1a1a1a;
+    color: #30ff29;
     cursor: pointer;
     transition: background-color 0.3s, color 0.3s;
 }
 
 .addWorkout button:hover {
-    background-color: #1a1a1a;
-    color: #30ff29;
+    background-color: #30ff29;
+    color: #1a1a1a;
 }
 
 @media (max-width: 950px) {
