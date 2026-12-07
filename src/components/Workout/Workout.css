@@ -50,6 +50,12 @@
     color: #30ff29;
 }
 
+.workoutCard input:focus {
+    outline: none;
+    border-color: #c6ff29;
+    box-shadow: 0 0 5px rgba(198, 255, 41, 0.5);
+}
+
 .workoutCard input:read-only {
     background-color: #1a1a1a;
     color: #30ff29;
