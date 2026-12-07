@@ -100,3 +100,18 @@
     border: 1px solid #30ff29;
     cursor: not-allowed;
 }
+
+@media (max-width: 900px) {
+
+    .workoutCard {
+        padding: 1rem;
+    }
+
+    .workoutCard table {
+        font-size: 0.8rem;
+    }
+
+    .workoutCard th, .workoutCard td {
+        padding: 0.3rem;
+    }
+}

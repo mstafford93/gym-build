@@ -89,7 +89,7 @@ const WorkoutInput = ({ workoutSchedule, setWorkoutSchedule }) => {
         
         // Loop through the number of sets and calculate the weight for each set
         for (let i = 0; i < totalSets; i++) {
-            setWeights.push(` ${Math.round(start + (weightIncrement * i))}`); // Round to nearest whole number
+            setWeights.push(`${Math.round(start + (weightIncrement * i))}`); // Round to nearest whole number
         }
         return setWeights;
     };
