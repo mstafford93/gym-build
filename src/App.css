@@ -25,3 +25,10 @@
     background-color: #30ff29;
     color: black;
 }
+
+@media (max-width: 950px) {
+    .buttonContainer {
+        display: flex;
+        justify-content: center;
+    }
+}

@@ -44,10 +44,12 @@ const WorkoutInput = ({ workoutSchedule, setWorkoutSchedule }) => {
             return;
         }
 
-        if (workoutInput.startWeight > workoutInput.endWeight && workoutInput.endWeight > 0) {
+        /*
+        if (workoutInput.startWeight > workoutInput.endWeight) {
             alert('Start weight cannot be greater than end weight.');
             return;
         }
+        */
 
         setWorkoutSchedule([...workoutSchedule, workoutInput]);
         setWorkoutInput({
