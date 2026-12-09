@@ -104,7 +104,11 @@
 @media (max-width: 900px) {
 
     .workoutCard {
-        padding: 1rem;
+        padding: 0.5rem;
+    }
+
+    .workoutCard h1 {
+        font-size: 1.5rem;
     }
 
     .workoutCard table {
