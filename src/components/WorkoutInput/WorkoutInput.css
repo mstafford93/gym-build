@@ -57,6 +57,10 @@
 }
 
 @media (max-width: 950px) {
+    .workoutInput h1 {
+        font-size: 1.5rem; 
+    }
+
     .addWorkout {
         flex-direction: column;
     }
