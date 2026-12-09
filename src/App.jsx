@@ -31,7 +31,7 @@ function App() {
       <Header handleFilterByDate={handleFilterByDate} />
       <div className="buttonContainer">
         <button className="hideBtn" onClick={() => setHideWorkoutInput(!hideWorkoutInput)}>
-          {hideWorkoutInput ? 'Hide Input' : 'Add Workout'}
+          {hideWorkoutInput ? 'Hide Add Workout' : 'Add Workout'}
         </button>
         <button className="editBtn" onClick={() => handleReadOnly()}>
           {readOnly ? 'Edit Workout' : 'Save Workout'}

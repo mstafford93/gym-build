@@ -6,7 +6,7 @@ const Header = ({ handleFilterByDate }) => {
     <nav>
       <h1>GYM Planner</h1>
       <div className='dateFilter'>
-        <label htmlFor='filterDate'>Filter by Date:</label>
+        <label htmlFor='filterDate'>Choose Date: </label>
         <input type="date" id='filterDate' onChange={(e) => handleFilterByDate(e.target.value)} />
       </div>
     </nav>
