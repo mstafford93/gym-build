@@ -71,6 +71,10 @@ Visit the live version here:
 
 https://gym-build-nine.vercel.app/
 
+## License
+
+This project is licensed under the terms of the MIT license.
+
 ## Credits
 
 By Matthew Stafford (Me)
