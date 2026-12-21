@@ -51,7 +51,9 @@ const Workout = ({ filteredWorkouts, workoutSchedule, setWorkoutSchedule, readOn
         <div className='workoutCard'>
             <div className='workoutHeader'>
                 <h1>{filteredWorkouts[0]?.date ? `Workout: ${GbDate(filteredWorkouts[0].date)}` : `No Workouts for: ${GbDate(document.getElementById('filterDate')?.value) || new Date().toLocaleDateString("en-GB")}`}</h1>
-                <button command="show-modal" commandfor="pickDate">Copy Workout</button>
+                { filteredWorkouts.length > 0 && (
+                    <button command="show-modal" commandfor="pickDate">Copy Workout</button>
+                )}
             </div>
 
             <dialog id="pickDate">
