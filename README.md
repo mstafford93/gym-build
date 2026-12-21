@@ -2,7 +2,7 @@
 
 ## Preview
 
-![Screenshot IVC-Home](https://github.com/mstafford93/gym-build/blob/main/src/assets/images/Screenshot-CopyWorkout.png?raw=true)
+![Screenshot IVC-Home](https://github.com/mstafford93/gym-build/blob/main/src/assets/images/AddWorkout-2nd%20Ver.png?raw=true)
 
 > Other images found in `src > assets > images`
 
@@ -70,6 +70,10 @@ The website is hosted on Vercel.
 Visit the live version here:
 
 https://gym-build-nine.vercel.app/
+
+## License
+
+This project is licensed under the terms of the MIT license.
 
 ## Credits
 
